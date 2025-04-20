@@ -1,0 +1,34 @@
+<%= render "header" %>
+
+<div class="row justify-content-md-center">
+  <div class="col-4 border border-primary text-center"> <br>
+    
+    <h2> USER FOCUS </h2>
+    <% @categories.each do |category| %> <br>
+      <p>👉<%= link_to category.title, user_category_path(current_user, category) %> </p>
+      <%= link_to "EDIT", edit_user_category_path(current_user, category), class: "btn btn-outline-primary" %>
+      <%= link_to "DELETE", user_category_path(current_user, category), 
+            class: "btn btn-outline-primary",
+            data: {
+            turbo_method: :delete,
+            turbo_confirm: "Weeeeeeeeeeeeeh?" } %> <br>   
+      <% end %> <br>
+    <%= link_to "CREATE CATEGORY", categories_new_path, class: "btn btn-primary" %> <br><br>
+    
+  </div>
+
+  <div class="col-4 border border-primary text-center"> <br>
+    <h2> 🗓️ Tasks Due Today</h2>
+    <% if @todays_tasks.any? %>
+      <ul><% @todays_tasks.each do |task| %>
+      <li><strong><%= task.title %></strong>
+          (Category: <%= task.category.title %>)
+          Due: <%= task.date.strftime("%b %d") %>
+      </li>
+      <% end %></ul>
+    <% else %>
+      <p>No tasks due today 🎉</p>
+    <% end %>
+
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<%= render "header" %>
+
+<p><h1><center><b> "<%=@category.title%>" Category </p></h1></center></b>
+<p><center><%= @category.body %></p><center>
+<center><%= link_to "Edit", edit_user_category_path(@user, @category), class: "btn btn-outline-primary" %> 
+<%= link_to "Back", user_categories_path(@user), class:"btn btn-outline-primary" %><br> </center> <br> 
+
+<div class="row justify-content-md-center">
+<div class="col-3 border border-primary text-center">
+<br>
+
+
+<h2>Open Tasks ❌ </h2>
+
+<% @category.tasks.each do |task| %>
+    <% if (task.date >= Date.today) && (!task.done) %>
+     <p><%= task.title %></p>
+     <p><%= task.body %></p>
+  <% if task.date.present? %>
+      <p>(Due: <%= task.date.strftime("%b %d, %Y") %>) </p>
+    <% end %>
+  <%= link_to "VIEW", user_category_task_path(@user, @category, task), class: "btn btn-outline-primary" %> 
+  <%= link_to "EDIT", edit_user_category_task_path(@user, @category, task), class: "btn btn-outline-primary" %>
+  <%= link_to "DELETE", user_category_task_path(@user, @category, task), class: "btn btn-outline-primary",
+  data: {
+  turbo_method: :delete,
+  turbo_confirm: "Weeeeeeeeeeeeeh?"
+} %>
+    <% end %>
+   
+<% end %>
+
+</div>
+
+<div class="col-3 border border-primary text-center"> <br>
+    <h2>Completed Tasks ✔️ </h2>
+    <% @category.tasks.each do |task| %>
+        <% if task.done  %>
+          <p><%= task.title %></p>
+          <p><%= task.body %></p>
+    
+      <% if task.date.present? %>
+          (Due: <%= task.date.strftime("%b %d, %Y") %>)
+        <% end %>
+      <br>  <br>
+      <%= link_to "VIEW", user_category_task_path(@user, @category, task), class: "btn btn-outline-primary" %> 
+      <%= link_to "EDIT", edit_user_category_task_path(@user, @category, task), class: "btn btn-outline-primary" %>
+      <%= link_to "DELETE", user_category_task_path(@user, @category, task), class: "btn btn-outline-primary",
+      data: {
+      turbo_method: :delete,
+      turbo_confirm: "Weeeeeeeeeeeeeh?" } %>
+        <% end %>
+  
+    <% end %> 
+     <br> 
+</div>
+
+
+<div class="col-3 border border-primary text-center">
+
+<br>
+
+<h2>Tasks past Due Date ‼️ </h2>
+    <% @category.tasks.each do |task| %>
+        <% if task.date < Date.today %>
+        <p style="color: red;"><%= task.title %></p>
+        <p style="color: red;"><%= task.body %></p>
+      <% if task.date.present? %>
+        <p style="color: red;">(Due: <%= task.date.strftime("%b %d, %Y") %>) </p>
+        <% end %>
+       
+      <%= link_to "VIEW", user_category_task_path(@user, @category, task), class: "btn btn-outline-primary" %> 
+      <%= link_to "EDIT", edit_user_category_task_path(@user, @category, task), class: "btn btn-outline-primary" %>
+      <%= link_to "DELETE", user_category_task_path(@user, @category, task), class: "btn btn-outline-primary",
+      data: {
+      turbo_method: :delete,
+      turbo_confirm: "Weeeeeeeeeeeeeh?"
+    } %>
+        <% end %>
+        
+    <% end %>
+    <br><br>
+
+
+
+
+</div>
+
+
+</div> 
+
+
+<br> <%= link_to "Add Task", new_user_category_task_path(@user, @category), class: "btn btn-outline-primary" %>
+
+<br><br>
+</center>

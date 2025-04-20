@@ -1,0 +1,49 @@
+<br><br><br>
+
+<div class="row justify-content-md-center">
+<div class="col-4 border border-primary text-center">
+<br>
+
+
+<br>
+
+<%= form_with(model: [@user, @category, @task], local: true) do |form| %>
+  <div class="field">
+    <%= form.label :done %>
+    <%= form.check_box :done %>
+</div>
+  <%= form.label :title %>
+  <%= form.text_field :title %>
+
+  <div style="color: red;">
+  <% @task.errors.full_messages_for(:title).each do |message| %>
+    <%= message %>
+  <% end %>
+     </div>
+    <br> 
+  <%= form.label :body %>
+  <%= form.text_field :body %>
+
+  <div style="color: red;">
+  <% @task.errors.full_messages_for(:body).each do |message| %>
+    <%= message %>
+  <% end %>
+</div>
+
+
+<br> 
+  <%= form.label :date, "Due Date" %>
+  <%= form.date_field :date %>
+
+     <div style="color: red;">
+   <% @task.errors.full_messages_for(:date).each do |message| %>
+    <%= message %>
+  <% end %>
+  </div>
+  <br>
+  <%= form.submit  %>
+  <br> <br> 
+  
+<% end %>
+
+</center>

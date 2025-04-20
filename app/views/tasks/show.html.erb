@@ -1,0 +1,13 @@
+<%= render "categories/header" %>
+
+<div class="row justify-content-md-center">
+<div class="col-4 border border-primary text-center">
+<br>
+<p><strong>Title:</strong> <%= @task.title %></p>
+<p><strong>Body:</strong> <%= @task.body %></p>
+<p><strong>done:</strong> <%= @task.done ? "✔️" : "❌" %></p>
+
+<%= link_to "Edit Task", edit_user_category_task_path(@user, @category, @task), class: "btn btn-outline-primary" %> 
+<%= link_to "Back to Category", user_category_path(@user, @category), class: "btn btn-outline-primary" %>
+
+<br><br>
